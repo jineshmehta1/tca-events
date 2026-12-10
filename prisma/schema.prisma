@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tournament {
+  id               String   @id @default(cuid())
+  title            String
+  category         String   @default("classical")
+  status           String   @default("upcoming")
+  date             DateTime
+  endDate          DateTime?
+  time             String
+  location         String
+  district         String   @default("Hyderabad")
+  prizePool        String   @default("Trophies & Medals")
+  entryFee         String   @default("Free")
+  timeControl      String?
+  rounds           Int?
+  participants     String?
+  registrationLink String?
+  contactPhone     String?
+  description      String
+  imageUrl         String
+  imagePublicId    String?
+  featured         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([status, date])
+  @@index([category])
+}

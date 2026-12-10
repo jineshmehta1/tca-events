@@ -1,0 +1,34 @@
+import { v2 as cloudinary } from "cloudinary"
+
+let isConfigured = false
+
+export function getCloudinary() {
+  if (!isConfigured) {
+    cloudinary.config({
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+      secure: true,
+    })
+    isConfigured = true
+  }
+  return cloudinary
+}
+
+export function isUnsignedUploadConfigured(): boolean {
+  return Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_UPLOAD_PRESET
+  )
+}
+
+export function isSignedUploadConfigured(): boolean {
+  return Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET
+  )
+}
+
+export function isCloudinaryConfigured(): boolean {
+  return isUnsignedUploadConfigured() || isSignedUploadConfigured()
+}
